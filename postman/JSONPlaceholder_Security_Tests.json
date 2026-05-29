@@ -1,0 +1,196 @@
+{
+  "info": {
+    "_postman_id": "ef8b438b-d7db-4e12-8705-eb8bfa79f007",
+    "name": "JSONPlaceholder Security Tests",
+    "description": "Comprehensive security testing suite targeting simulated endpoint vulnerabilities in JSONPlaceholder. Designed to identify Broken Object Level Authorization (BOLA), Excessive Data Exposure, and Missing Authentication in accordance with OWASP API Security guidelines.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Excessive Data Exposure - Get Users List",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Verify Excessive Data Exposure - Geo Coordinates Present\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.be.an('array');",
+              "    ",
+              "    // Select the first user resource record",
+              "    var firstUser = jsonData[0];",
+              "    pm.expect(firstUser).to.have.property('address');",
+              "    pm.expect(firstUser.address).to.have.property('geo');",
+              "    pm.expect(firstUser.address.geo).to.have.property('lat');",
+              "    pm.expect(firstUser.address.geo).to.have.property('lng');",
+              "    ",
+              "    // Highlight vulnerability warning inside Postman environment logs",
+              "    console.warn(\"Vulnerability Alert [OWASP API3 - Excessive Data Exposure]: Geolocation coordinates (lat: \" + firstUser.address.geo.lat + \", lng: \" + firstUser.address.geo.lng + \") are sent in raw public payload! Frontend should only request filtered profiles.\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users"
+          ]
+        },
+        "description": "Requests user directory index. The response contains sensitive data structures (addresses, geolocations, emails, internal ids) which must be filtered."
+      },
+      "response": []
+    },
+    {
+      "name": "BOLA Profile Extraction - User 1 Profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Response is successful\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Verify Resource Ownership Context\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.eql(1);",
+              "    pm.expect(jsonData).to.have.property('name');",
+              "    pm.environment.set(\"first_user_fetched\", true);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/1",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "1"
+          ]
+        },
+        "description": "Access User 1's profile. Simulates access to resource owned by the legitimate user."
+      },
+      "response": []
+    },
+    {
+      "name": "BOLA Exploit Probe - User 2 Profile",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"BOLA Exploit Success Check\", function () {",
+              "    // In a secured environment, this request should return 403 Forbidden since the client doesn't own User 2's session",
+              "    pm.response.to.have.status(200);",
+              "    ",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData.id).to.eql(2);",
+              "    ",
+              "    console.error(\"Vulnerability Alert [OWASP API1 - Broken Object Level Authorization]: Successfully fetched details of user ID 2 from unauthenticated context! Direct parameter manipulation of path ID is vulnerable.\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/users/2",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "users",
+            "2"
+          ]
+        },
+        "description": "Simulates parameter tampering by requesting resource 2. Lack of authorization checks allows retrieving User 2 data."
+      },
+      "response": []
+    },
+    {
+      "name": "Broken Authentication - Unsecured Post Creation",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Post Created without token validation\", function () {",
+              "    pm.response.to.have.status(201);",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('id');",
+              "    ",
+              "    console.error(\"Vulnerability Alert [OWASP API2 - Broken Authentication]: Successfully performed state modifying write operation (POST) on public API without any Auth Headers!\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Security Audit Insertion Test\",\n  \"body\": \"Injecting contents to verify unsecured creation endpoints.\",\n  \"userId\": 1\n}"
+        },
+        "url": {
+          "raw": "https://jsonplaceholder.typicode.com/posts",
+          "protocol": "https",
+          "host": [
+            "jsonplaceholder",
+            "typicode",
+            "com"
+          ],
+          "path": [
+            "posts"
+          ]
+        },
+        "description": "Sends a mock creation payload. The request lacks authentication headers, yet gets accepted."
+      },
+      "response": []
+    }
+  ]
+}
