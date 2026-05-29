@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API Security Assessment & Sandbox</title>
+  <meta name="description" content="Corporate-grade API Security Risk Analysis dashboard. Interactive vulnerability sandbox and real-time CVSS v3.1 calculator.">
+  
+  <!-- Premium Corporate Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <!-- Custom Corporate Styling -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="corp-theme">
+
+  <!-- Header Section -->
+  <header class="corp-header">
+    <div class="header-container">
+      <div class="branding">
+        <svg class="branding-logo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h1>API Security <span class="accent-text">Assessment</span></h1>
+      </div>
+      <div class="metadata">
+        <div class="meta-item">
+          <span class="meta-label">STATUS</span>
+          <span class="meta-value status-completed">COMPLETED</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">ENVIRONMENT</span>
+          <span class="meta-value">PRODUCTION AUDIT</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">VERSION</span>
+          <span class="meta-value">1.0.0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Grid Layout -->
+  <main class="hud-grid">
+    
+    <!-- Left Column: Threat Matrix & Vulnerabilities Selector -->
+    <section class="grid-card col-left" id="threat-board">
+      <div class="card-header">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="3" width="18" height="18" rx="2"/>
+          <path d="M9 17V9m6 8V7m-3 10v-5"/>
+        </svg>
+        <h2>Executive Threat Board</h2>
+      </div>
+      <div class="card-body">
+        
+        <!-- Summary Counter Stats -->
+        <div class="hud-stats">
+          <div class="stat-box count-high">
+            <span class="stat-num" id="high-count">2</span>
+            <span class="stat-label">HIGH</span>
+          </div>
+          <div class="stat-box count-medium">
+            <span class="stat-num" id="med-count">3</span>
+            <span class="stat-label">MEDIUM</span>
+          </div>
+          <div class="stat-box count-low">
+            <span class="stat-num" id="low-count">1</span>
+            <span class="stat-label">LOW</span>
+          </div>
+        </div>
+
+        <!-- Risk Matrix Plotter -->
+        <div class="risk-matrix-container">
+          <h3>Likelihood vs Impact</h3>
+          <div class="risk-matrix">
+            <div class="matrix-row">
+              <div class="matrix-header-y">HIGH</div>
+              <div class="matrix-cell cell-medium tooltip" data-threat="Missing Auth">
+                <span class="threat-dot dot-medium"></span>
+                <span class="tooltiptext"><strong>Missing Authentication</strong><br>Impact: High<br>Likelihood: Low<br>CVSS: 6.5</span>
+              </div>
+              <div class="matrix-cell cell-high tooltip" data-threat="BOLA & Exposure">
+                <span class="threat-dot dot-high"></span>
+                <span class="threat-dot dot-high dot-offset"></span>
+                <span class="tooltiptext"><strong>BOLA & Data Exposure</strong><br>Impact: High<br>Likelihood: High<br>CVSS: 8.2 / 7.5</span>
+              </div>
+            </div>
+            <div class="matrix-row">
+              <div class="matrix-header-y">MED</div>
+              <div class="matrix-cell cell-low tooltip" data-threat="Verbose Errors">
+                <span class="threat-dot dot-medium"></span>
+                <span class="tooltiptext"><strong>Verbose Error Messages</strong><br>Impact: Medium<br>Likelihood: Low<br>CVSS: 5.0</span>
+              </div>
+              <div class="matrix-cell cell-medium tooltip" data-threat="Rate Limit">
+                <span class="threat-dot dot-medium"></span>
+                <span class="tooltiptext"><strong>Missing Rate Limiting</strong><br>Impact: Medium<br>Likelihood: High<br>CVSS: 5.3</span>
+              </div>
+            </div>
+            <div class="matrix-row">
+              <div class="matrix-header-y">LOW</div>
+              <div class="matrix-cell cell-low tooltip" data-threat="Docs">
+                <span class="threat-dot dot-low"></span>
+                <span class="tooltiptext"><strong>Asset Management (Docs)</strong><br>Impact: Low<br>Likelihood: Low<br>CVSS: 3.1</span>
+              </div>
+              <div class="matrix-cell cell-low blank"></div>
+            </div>
+            <div class="matrix-header-row">
+              <div class="matrix-corner"></div>
+              <div class="matrix-header-x">LOW LIKELIHOOD</div>
+              <div class="matrix-header-x">HIGH LIKELIHOOD</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Vulnerabilities List Selector -->
+        <div class="vuln-selector-block">
+          <h3>Vulnerability Profiles</h3>
+          <ul class="vuln-list" id="vuln-selector">
+            <li class="vuln-item active" data-vuln="bola">
+              <span class="vuln-badge badge-high">HIGH</span>
+              <span class="vuln-name">Broken Object Level Authorization</span>
+            </li>
+            <li class="vuln-item" data-vuln="exposure">
+              <span class="vuln-badge badge-high">HIGH</span>
+              <span class="vuln-name">Excessive Data Exposure</span>
+            </li>
+            <li class="vuln-item" data-vuln="auth">
+              <span class="vuln-badge badge-medium">MEDIUM</span>
+              <span class="vuln-name">Missing API Authentication</span>
+            </li>
+            <li class="vuln-item" data-vuln="rate">
+              <span class="vuln-badge badge-medium">MEDIUM</span>
+              <span class="vuln-name">Missing Rate Throttling</span>
+            </li>
+            <li class="vuln-item" data-vuln="error">
+              <span class="vuln-badge badge-medium">MEDIUM</span>
+              <span class="vuln-name">Verbose Error Leaks</span>
+            </li>
+            <li class="vuln-item" data-vuln="asset">
+              <span class="vuln-badge badge-low">LOW</span>
+              <span class="vuln-name">Improper Assets Management</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Center Column: Sandbox Exploitation & Patch Terminal -->
+    <section class="grid-card col-center" id="sandbox-card">
+      <div class="card-header">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/>
+        </svg>
+        <h2>Vulnerability Sandbox</h2>
+      </div>
+      <div class="card-body">
+        
+        <!-- Threat Info Banner -->
+        <div class="sandbox-info-banner">
+          <div class="banner-top">
+            <h3 id="sandbox-title">Broken Object Level Authorization (BOLA)</h3>
+            <span class="threat-badge-large badge-high" id="sandbox-severity">HIGH (CVSS 8.2)</span>
+          </div>
+          <p id="sandbox-desc">Allows attackers to query resources belonging to another user context by altering the object identifiers (e.g. user IDs) in requests due to missing owner-resource verification.</p>
+        </div>
+
+        <!-- Security Remediation Control Switcher -->
+        <div class="remediation-toggle-container">
+          <span class="toggle-status-label status-vuln" id="patch-status-text">UNPROTECTED</span>
+          <label class="switch">
+            <input type="checkbox" id="patch-switch">
+            <span class="slider round"></span>
+          </label>
+          <span class="toggle-status-label status-patched" id="patch-status-text-right">SECURITY PATCH</span>
+        </div>
+
+        <!-- Attacker Terminal & Console Outputs -->
+        <div class="terminal-container">
+          <div class="terminal-bar">
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-dot"></span>
+            <span class="terminal-title">Request Console</span>
+          </div>
+          
+          <div class="terminal-console">
+            <!-- Console Requests -->
+            <div class="terminal-block">
+              <span class="terminal-prompt">$</span>
+              <div class="terminal-input" id="terminal-command">curl -X GET "https://api.system.local/users/2"</div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div class="terminal-loading" id="terminal-loader" style="display: none;">
+              <span class="spinner"></span> Resolving query...
+            </div>
+
+            <!-- Console Output Response -->
+            <div class="terminal-block response-block" id="terminal-response-container">
+              <div class="terminal-header-response">HTTP/1.1 <span id="response-status" class="res-success">200 OK</span></div>
+              <pre class="terminal-output" id="terminal-response-body">
+{
+  "id": 2,
+  "name": "Ervin Howell",
+  "username": "Antonette",
+  "email": "Shanna@melissa.tv",
+  "address": {
+    "street": "Victor Plains",
+    "suite": "Suite 879",
+    "city": "Wisokyburgh",
+    "zipcode": "90566-7771",
+    "geo": {
+      "lat": "-43.9509",
+      "lng": "-34.4618"
+    }
+  },
+  "phone": "010-692-6593 x09125",
+  "website": "anastasia.net",
+  "company": {
+    "name": "Deckow-Crist",
+    "catchPhrase": "Proactive didactic contingency"
+  }
+}
+              </pre>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fire Request Action -->
+        <div class="sandbox-actions">
+          <button class="btn btn-exploit" id="btn-fire-exploit">SIMULATE EXPLOIT ATTACK</button>
+        </div>
+
+        <!-- Code Comparison / Diff viewer -->
+        <div class="code-diff-container">
+          <h3>Express.js Implementation</h3>
+          <div class="diff-tabs">
+            <button class="diff-tab active" id="btn-tab-vuln">Vulnerable Path</button>
+            <button class="diff-tab" id="btn-tab-patch">Remediated Path</button>
+          </div>
+          <div class="diff-pre-container">
+            <pre class="code-block" id="code-diff-content">
+// Vulnerable Controller: Bypasses owner-to-resource integrity mapping
+app.get('/users/:id', async (req, res) => {
+  const userId = req.params.id;
+  // Fetches resource matching database ID without authorization controls!
+  const user = await Database.findUserById(userId);
+  
+  res.status(200).json(user);
+});
+            </pre>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Right Column: Interactive CVSS Calculator & Assets -->
+    <section class="grid-card col-right" id="calculator-card">
+      <div class="card-header">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M12 6v6l4 2"/>
+        </svg>
+        <h2>CVSS 3.1 Calculator</h2>
+      </div>
+      <div class="card-body">
+        
+        <!-- Score HUD Gauge -->
+        <div class="cvss-gauge-wrapper">
+          <div class="cvss-gauge">
+            <svg class="radial-ring" viewBox="0 0 100 100">
+              <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
+              <circle class="ring-fill" id="gauge-fill" cx="50" cy="50" r="45" stroke-dasharray="282.7" stroke-dashoffset="50.8"></circle>
+            </svg>
+            <div class="gauge-content">
+              <span class="cvss-score" id="calc-score">8.2</span>
+              <span class="cvss-label badge-high" id="calc-severity">HIGH</span>
+            </div>
+          </div>
+          <div class="vector-display">
+            <span class="vector-title">Base Vector string</span>
+            <div class="vector-box">
+              <code id="calc-vector">CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:L/A:N</code>
+              <button class="btn-copy" id="btn-copy-vector" title="Copy Vector">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                  <rect x="8" y="2" width="8" height="4" rx="1" ry="1"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric Selectors Parameters -->
+        <form class="cvss-form" id="cvss-calc-form">
+          
+          <!-- Attack Vector (AV) -->
+          <div class="form-group">
+            <label>Attack Vector (AV)</label>
+            <div class="segmented-control" data-metric="AV">
+              <button type="button" class="segment-btn active" data-val="N" title="Network">Network</button>
+              <button type="button" class="segment-btn" data-val="A" title="Adjacent">Adjacent</button>
+              <button type="button" class="segment-btn" data-val="L" title="Local">Local</button>
+              <button type="button" class="segment-btn" data-val="P" title="Physical">Physical</button>
+            </div>
+          </div>
+
+          <!-- Attack Complexity (AC) -->
+          <div class="form-group">
+            <label>Attack Complexity (AC)</label>
+            <div class="segmented-control" data-metric="AC">
+              <button type="button" class="segment-btn active" data-val="L" title="Low">Low</button>
+              <button type="button" class="segment-btn" data-val="H" title="High">High</button>
+            </div>
+          </div>
+
+          <!-- Privileges Required (PR) -->
+          <div class="form-group">
+            <label>Privileges Required (PR)</label>
+            <div class="segmented-control" data-metric="PR">
+              <button type="button" class="segment-btn active" data-val="N" title="None">None</button>
+              <button type="button" class="segment-btn" data-val="L" title="Low">Low</button>
+              <button type="button" class="segment-btn" data-val="H" title="High">High</button>
+            </div>
+          </div>
+
+          <!-- User Interaction (UI) -->
+          <div class="form-group">
+            <label>User Interaction (UI)</label>
+            <div class="segmented-control" data-metric="UI">
+              <button type="button" class="segment-btn active" data-val="N" title="None">None</button>
+              <button type="button" class="segment-btn" data-val="R" title="Required">Required</button>
+            </div>
+          </div>
+
+          <!-- Scope (S) -->
+          <div class="form-group">
+            <label>Scope (S)</label>
+            <div class="segmented-control" data-metric="S">
+              <button type="button" class="segment-btn active" data-val="U" title="Unchanged">Unchanged</button>
+              <button type="button" class="segment-btn" data-val="C" title="Changed">Changed</button>
+            </div>
+          </div>
+
+          <!-- Confidentiality Impact (C) -->
+          <div class="form-group">
+            <label>Confidentiality (C)</label>
+            <div class="segmented-control" data-metric="C">
+              <button type="button" class="segment-btn active" data-val="H" title="High">High</button>
+              <button type="button" class="segment-btn" data-val="L" title="Low">Low</button>
+              <button type="button" class="segment-btn" data-val="N" title="None">None</button>
+            </div>
+          </div>
+
+          <!-- Integrity Impact (I) -->
+          <div class="form-group">
+            <label>Integrity (I)</label>
+            <div class="segmented-control" data-metric="I">
+              <button type="button" class="segment-btn" data-val="H" title="High">High</button>
+              <button type="button" class="segment-btn active" data-val="L" title="Low">Low</button>
+              <button type="button" class="segment-btn" data-val="N" title="None">None</button>
+            </div>
+          </div>
+
+          <!-- Availability Impact (A) -->
+          <div class="form-group">
+            <label>Availability (A)</label>
+            <div class="segmented-control" data-metric="A">
+              <button type="button" class="segment-btn" data-val="H" title="High">High</button>
+              <button type="button" class="segment-btn" data-val="L" title="Low">Low</button>
+              <button type="button" class="segment-btn active" data-val="N" title="None">None</button>
+            </div>
+          </div>
+
+        </form>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Corporate Risk Registry Section -->
+  <section class="corp-registry-section">
+    <div class="registry-card">
+      <div class="card-header">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+          <polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <h2>Corporate Risk Registry</h2>
+      </div>
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="registry-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Vulnerability & Category</th>
+                <th>CVSS</th>
+                <th>Likelihood</th>
+                <th>Impact</th>
+                <th>Threat Profile</th>
+                <th>Roadmap Priority</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-bola">
+                <td>SEC-01</td>
+                <td><strong>BOLA</strong><br><span class="table-sub">API1:2023 - Broken Object Level Authorization</span></td>
+                <td><span class="vuln-badge badge-high">8.2 HIGH</span></td>
+                <td>High</td>
+                <td>High</td>
+                <td>GDPR breach, unauthorized profile harvesting via ID manipulation.</td>
+                <td>Immediate (Week 1)</td>
+                <td><span class="status-badge state-open" id="status-bola">OPEN</span></td>
+              </tr>
+              <tr id="row-exposure">
+                <td>SEC-02</td>
+                <td><strong>Excessive Exposure</strong><br><span class="table-sub">API3:2023 - Excessive Data Exposure</span></td>
+                <td><span class="vuln-badge badge-high">7.5 HIGH</span></td>
+                <td>High</td>
+                <td>High</td>
+                <td>PII GPS coords and contact details leaked in standard user lookups.</td>
+                <td>Immediate (Week 1)</td>
+                <td><span class="status-badge state-open" id="status-exposure">OPEN</span></td>
+              </tr>
+              <tr id="row-auth">
+                <td>SEC-03</td>
+                <td><strong>Missing Auth</strong><br><span class="table-sub">API2:2023 - Broken Authentication</span></td>
+                <td><span class="vuln-badge badge-medium">6.5 MED</span></td>
+                <td>Low</td>
+                <td>High</td>
+                <td>Anonymous write operations enabled on database mutation routes.</td>
+                <td>Immediate (Week 1)</td>
+                <td><span class="status-badge state-open" id="status-auth">OPEN</span></td>
+              </tr>
+              <tr id="row-rate">
+                <td>SEC-04</td>
+                <td><strong>Missing Throttling</strong><br><span class="table-sub">API4:2023 - Unrestricted Resource Consumption</span></td>
+                <td><span class="vuln-badge badge-medium">5.3 MED</span></td>
+                <td>High</td>
+                <td>Medium</td>
+                <td>Denial of Service (DoS) susceptibility and brute force spraying.</td>
+                <td>Short-term (Weeks 2-4)</td>
+                <td><span class="status-badge state-open" id="status-rate">OPEN</span></td>
+              </tr>
+              <tr id="row-error">
+                <td>SEC-05</td>
+                <td><strong>Verbose Error Leaks</strong><br><span class="table-sub">API8:2023 - Security Misconfiguration</span></td>
+                <td><span class="vuln-badge badge-medium">5.0 MED</span></td>
+                <td>Low</td>
+                <td>Medium</td>
+                <td>Low-level database schema stack traces returned on malformed input.</td>
+                <td>Short-term (Weeks 2-4)</td>
+                <td><span class="status-badge state-open" id="status-error">OPEN</span></td>
+              </tr>
+              <tr id="row-asset">
+                <td>SEC-06</td>
+                <td><strong>Improper Assets Management</strong><br><span class="table-sub">API9:2023 - Improper Assets Management</span></td>
+                <td><span class="vuln-badge badge-low">3.1 LOW</span></td>
+                <td>Low</td>
+                <td>Low</td>
+                <td>Outdated staging debugger and admin comments retained active.</td>
+                <td>Operational Routine</td>
+                <td><span class="status-badge state-open" id="status-asset">OPEN</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom Panel: Postman Suites Download -->
+  <footer class="corp-footer">
+    <div class="footer-card">
+      <div class="card-header">
+        <svg class="card-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+        </svg>
+        <h2>Verification Assets & Collections</h2>
+      </div>
+      <div class="footer-grid">
+        <div class="postman-download-card">
+          <div class="d-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4m0-4h.01"/>
+            </svg>
+          </div>
+          <div class="d-info">
+            <h3>JSONPlaceholder Security Suite</h3>
+            <p>Auditing: <code>jsonplaceholder.typicode.com</code></p>
+            <span class="file-tag">Postman Collection</span>
+          </div>
+          <button class="btn btn-download" onclick="downloadFile('postman/JSONPlaceholder_Security_Tests.json')">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; display: inline-block; vertical-align: middle;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            <span style="vertical-align: middle;">Download collection</span>
+          </button>
+        </div>
+        
+        <div class="postman-download-card">
+          <div class="d-icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M12 16v-4m0-4h.01"/>
+            </svg>
+          </div>
+          <div class="d-info">
+            <h3>ReqRes Authentication Suite</h3>
+            <p>Auditing: <code>reqres.in/api</code></p>
+            <span class="file-tag">Postman Collection</span>
+          </div>
+          <button class="btn btn-download" onclick="downloadFile('postman/ReqRes_Authentication_Tests.json')">
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 4px; display: inline-block; vertical-align: middle;">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+            </svg>
+            <span style="vertical-align: middle;">Download collection</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Custom Dashboard Javascript Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+{
+  "info": {
+    "_postman_id": "aa15438c-8512-421c-a111-c918ef1818ff",
+    "name": "ReqRes Authentication Tests",
+    "description": "Postman test suite targeting ReqRes user authentication systems. Tests credential validation flows, JWT token storage, error responses, and lack of connection throttling/rate limits on authentication pathways.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Login Successful - Obtain JWT Token",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Login request successful (HTTP 200)\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Verify Security Token Received\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('token');",
+              "    pm.expect(jsonData.token).to.be.a('string');",
+              "    ",
+              "    // Bind returned token to dynamic global context environment variable",
+              "    pm.environment.set(\"reqres_auth_token\", jsonData.token);",
+              "    console.log(\"Security Log: Successfully stored authorization token: \" + jsonData.token);",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"eve.holt@reqres.in\",\n    \"password\": \"cityslicka\"\n}"
+        },
+        "url": {
+          "raw": "https://reqres.in/api/login",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "Authenticates valid user eve.holt@reqres.in and captures the resulting JWT token."
+      },
+      "response": []
+    },
+    {
+      "name": "Login Unsuccessful - Credential Validation Fail",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Login rejected with HTTP 400 Bad Request\", function () {",
+              "    pm.response.to.have.status(400);",
+              "});",
+              "",
+              "pm.test(\"Inspect Error Payload Fields\", function () {",
+              "    var jsonData = pm.response.json();",
+              "    pm.expect(jsonData).to.have.property('error');",
+              "    pm.expect(jsonData.error).to.eql(\"Missing password\");",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"peter@glance.in\"\n}"
+        },
+        "url": {
+          "raw": "https://reqres.in/api/login",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "Sends incorrect request lacking password credentials. Verifies rejection triggers HTTP 400."
+      },
+      "response": []
+    },
+    {
+      "name": "Throttling Probe - Login Endpoint",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test(\"Assess Rate Limiting Rules\", function () {",
+              "    // Authentication controllers should enforce maximum login attempts to prevent automated credential sprays.",
+              "    // However, ReqRes allows uninterrupted querying.",
+              "    pm.response.to.have.status(200);",
+              "    ",
+              "    // Verify presence of security headers",
+              "    var limitHeader = pm.response.headers.get(\"X-RateLimit-Limit\");",
+              "    var remainingHeader = pm.response.headers.get(\"X-RateLimit-Remaining\");",
+              "    ",
+              "    if (!limitHeader) {",
+              "        console.warn(\"Vulnerability Alert [OWASP API4 - Unrestricted Resource Consumption]: Missing critical rate limiting headers on authentication endpoint! Bypasses denial-of-service and brute force protection layers.\");",
+              "    }",
+              "});"
+            ],
+            "type": "text/javascript"
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n    \"email\": \"eve.holt@reqres.in\",\n    \"password\": \"cityslicka\"\n}"
+        },
+        "url": {
+          "raw": "https://reqres.in/api/login",
+          "protocol": "https",
+          "host": [
+            "reqres",
+            "in"
+          ],
+          "path": [
+            "api",
+            "login"
+          ]
+        },
+        "description": "Probes rate limiting controls on authorization path. The endpoint handles queries seamlessly without throttling, showing vulnerability to brute-force attacks."
+      },
+      "response": []
+    }
+  ]
+}
