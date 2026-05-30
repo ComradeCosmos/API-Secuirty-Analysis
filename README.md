@@ -330,13 +330,6 @@ This API security analysis was completed as part of:
 - **Focus:** Modern application security
 - **Approach:** OWASP-guided professional assessment
 
-## 👤 Author
-
-**[Your Name]**
-- LinkedIn: [Your LinkedIn Profile]
-- Email: [Your Email]
-- Portfolio: [Your Website]
-
 ## 🔗 Resources
 
 ### API Security Learning:
@@ -358,27 +351,4 @@ This API security analysis was completed as part of:
 
 This project is for educational purposes only. All testing was conducted on authorized public test APIs.
 
-## 🙏 Acknowledgments
-
-- Future Interns for the opportunity
-- OWASP for API security framework
-- JSONPlaceholder and ReqRes for test APIs
-- Security community for best practices
-
 ---
-
-### 🌟 If you found this helpful, please star this repository!
-
-**Note:** This project demonstrates API security assessment capabilities. All testing was conducted ethically on designated test APIs. Always obtain proper authorization before testing any API.
-
----
-
-## 📞 Questions or Feedback?
-
-Feel free to open an issue or reach out if you have questions about API security testing methodologies or findings.
-
----
-
-*Last Updated: February 10, 2026*
-
-**Remember: Always test ethically and with proper authorization! 🔒**
