@@ -17,8 +17,8 @@ The assessment identified **six (6) key vulnerabilities** ranging from Low to Hi
 ```
 Total Security Risks Identified: 6
 
-🔴 High Risk:     2 (33.3%)
-🟡 Medium Risk:   3 (50.0%)
+🔴 High Risk:     3 (50.0%)
+🟡 Medium Risk:   2 (33.3%)
 🟢 Low Risk:      1 (16.7%)
 ```
 
@@ -196,7 +196,7 @@ const getUserProfile = async (req, res) => {
 ### Finding #3: Broken Authentication (Missing Authentication on Write Operations)
 
 * **Vulnerability ID**: OWASP-API-2023-2  
-* **Risk Level**: 🟡 **MEDIUM** (CVSS Score: **6.5**)  
+* **Risk Level**: 🔴 **HIGH** (CVSS Score: **7.5**)  
 * **CVSS Vector**: `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N`  
 
 #### 1. Description
@@ -314,7 +314,7 @@ const apiLimiter = rateLimit({
 ### Finding #5: Security Misconfiguration (Verbose Error Messages)
 
 * **Vulnerability ID**: OWASP-API-2023-8  
-* **Risk Level**: 🟡 **MEDIUM** (CVSS Score: **5.0**)  
+* **Risk Level**: 🟡 **MEDIUM** (CVSS Score: **5.3**)  
 * **CVSS Vector**: `CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N`  
 
 #### 1. Description
@@ -369,7 +369,7 @@ app.use((err, req, res, next) => {
 ### Finding #6: Improper Assets Management (Outdated API Endpoint Documentation in Comments)
 
 * **Vulnerability ID**: OWASP-API-2023-9  
-* **Risk Level**: 🟢 **LOW** (CVSS Score: **3.1**)  
+* **Risk Level**: 🟢 **LOW** (CVSS Score: **3.7**)  
 * **CVSS Vector**: `CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:N`  
 
 #### 1. Description

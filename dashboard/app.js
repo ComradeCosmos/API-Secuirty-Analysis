@@ -130,8 +130,8 @@ app.get('/users/:id', async (req, res) => {
   },
   auth: {
     title: "Missing API Authentication",
-    severityText: "MEDIUM (CVSS 6.5)",
-    severityClass: "badge-medium",
+    severityText: "HIGH (CVSS 7.5)",
+    severityClass: "badge-high",
     desc: "Critical creation, deletion, or updating endpoints (POST /posts) accept requests from unauthenticated public sources, bypass authentication headers check entirely.",
     curlCommand: 'curl -X POST "https://api.system.local/posts" -d \'{"title":"Probe"}\'',
     cvssVector: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
@@ -219,7 +219,7 @@ app.post('/login', loginLimiter, async (req, res) => {
   },
   error: {
     title: "Verbose System Error Leaks",
-    severityText: "MEDIUM (CVSS 5.0)",
+    severityText: "MEDIUM (CVSS 5.3)",
     severityClass: "badge-medium",
     desc: "Malicious queries trigger global server failures. Low-level schema traces and framework stack lines are returned directly to the client instead of generic logs.",
     curlCommand: 'curl -X GET "https://api.system.local/users?id[]=invalid"',
@@ -277,7 +277,7 @@ app.use((err, req, res, next) => {
   },
   asset: {
     title: "Improper Assets Management",
-    severityText: "LOW (CVSS 3.1)",
+    severityText: "LOW (CVSS 3.7)",
     severityClass: "badge-low",
     desc: "Exposing legacy API versions, inactive routes, or admin debugger comments left active for testing purposes inside modern application code bases.",
     curlCommand: 'curl -X GET "https://api.system.local/api/v1/debug/admin-override"',

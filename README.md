@@ -66,8 +66,8 @@ Simply open the dashboard locally in any web browser:
 ```
 Total Security Risks Identified: 6
 
-🔴 High Risk:     2 (33%)
-🟡 Medium Risk:   3 (50%)
+🔴 High Risk:     3 (50%)
+🟡 Medium Risk:   2 (33%)
 🟢 Low Risk:      1 (17%)
 ```
 
@@ -77,10 +77,10 @@ Total Security Risks Identified: 6
 |---------------|------|------|--------|
 | Broken Object Level Authorization | 🔴 HIGH | 8.2 | Unauthorized data access |
 | Excessive Data Exposure | 🔴 HIGH | 7.5 | Privacy violations |
-| Missing Authentication | 🟡 MEDIUM | 6.5 | Service abuse |
+| Missing Authentication | 🔴 HIGH | 7.5 | Service abuse |
 | Missing Rate Limiting | 🟡 MEDIUM | 5.3 | DoS vulnerability |
-| Verbose Error Messages | 🟡 MEDIUM | 5.0 | Information leakage |
-| Improper Assets Management | 🟢 LOW | 3.1 | Outdated/internal docs exposure |
+| Verbose Error Messages | 🟡 MEDIUM | 5.3 | Information leakage |
+| Improper Assets Management | 🟢 LOW | 3.7 | Outdated/internal docs exposure |
 
 ## 📂 Repository Structure
 
@@ -224,7 +224,7 @@ API responses contain unnecessary sensitive data that increases privacy risk and
 
 ### Finding #3: Missing Authentication
 
-**Risk Level:** 🟡 **MEDIUM** (CVSS 6.5)
+**Risk Level:** 🔴 **HIGH** (CVSS 7.5)
 
 **Description:**  
 Critical endpoints accessible without authentication, allowing anonymous users to create, modify, or delete data.
@@ -241,7 +241,7 @@ Critical endpoints accessible without authentication, allowing anonymous users t
 ### Impact vs Likelihood
 
 ```
-High Impact    │ 🟡 Missing Auth │ 🔴 BOLA
+High Impact    │ 🔴 Missing Auth │ 🔴 BOLA
                │                 │ 🔴 Data Exposure
                ├─────────────────┼─────────────────
 Medium Impact  │ 🟡 Verbose      │ 🟡 Rate Limit
@@ -288,7 +288,7 @@ Low Impact     │ 🟢 Docs         │
 | # | Risk | This Assessment |
 |---|------|-----------------|
 | 1 | Broken Object Level Authorization | ✅ Found (HIGH) |
-| 2 | Broken Authentication | ✅ Found (MEDIUM) |
+| 2 | Broken Authentication | ✅ Found (HIGH) |
 | 3 | Broken Object Property Level Authorization | ✅ Found (HIGH) |
 | 4 | Unrestricted Resource Consumption | ✅ Found (MEDIUM) |
 | 5 | Broken Function Level Authorization | ⚠️ Limited testing |

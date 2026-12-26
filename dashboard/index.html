@@ -59,11 +59,11 @@
         <!-- Summary Counter Stats -->
         <div class="hud-stats">
           <div class="stat-box count-high">
-            <span class="stat-num" id="high-count">2</span>
+            <span class="stat-num" id="high-count">3</span>
             <span class="stat-label">HIGH</span>
           </div>
           <div class="stat-box count-medium">
-            <span class="stat-num" id="med-count">3</span>
+            <span class="stat-num" id="med-count">2</span>
             <span class="stat-label">MEDIUM</span>
           </div>
           <div class="stat-box count-low">
@@ -79,8 +79,8 @@
             <div class="matrix-row">
               <div class="matrix-header-y">HIGH</div>
               <div class="matrix-cell cell-medium tooltip" data-threat="Missing Auth">
-                <span class="threat-dot dot-medium"></span>
-                <span class="tooltiptext"><strong>Missing Authentication</strong><br>Impact: High<br>Likelihood: Low<br>CVSS: 6.5</span>
+                <span class="threat-dot dot-high"></span>
+                <span class="tooltiptext"><strong>Missing Authentication</strong><br>Impact: High<br>Likelihood: Low<br>CVSS: 7.5</span>
               </div>
               <div class="matrix-cell cell-high tooltip" data-threat="BOLA & Exposure">
                 <span class="threat-dot dot-high"></span>
@@ -92,7 +92,7 @@
               <div class="matrix-header-y">MED</div>
               <div class="matrix-cell cell-low tooltip" data-threat="Verbose Errors">
                 <span class="threat-dot dot-medium"></span>
-                <span class="tooltiptext"><strong>Verbose Error Messages</strong><br>Impact: Medium<br>Likelihood: Low<br>CVSS: 5.0</span>
+                <span class="tooltiptext"><strong>Verbose Error Messages</strong><br>Impact: Medium<br>Likelihood: Low<br>CVSS: 5.3</span>
               </div>
               <div class="matrix-cell cell-medium tooltip" data-threat="Rate Limit">
                 <span class="threat-dot dot-medium"></span>
@@ -103,7 +103,7 @@
               <div class="matrix-header-y">LOW</div>
               <div class="matrix-cell cell-low tooltip" data-threat="Docs">
                 <span class="threat-dot dot-low"></span>
-                <span class="tooltiptext"><strong>Asset Management (Docs)</strong><br>Impact: Low<br>Likelihood: Low<br>CVSS: 3.1</span>
+                <span class="tooltiptext"><strong>Asset Management (Docs)</strong><br>Impact: Low<br>Likelihood: Low<br>CVSS: 3.7</span>
               </div>
               <div class="matrix-cell cell-low blank"></div>
             </div>
@@ -128,7 +128,7 @@
               <span class="vuln-name">Excessive Data Exposure</span>
             </li>
             <li class="vuln-item" data-vuln="auth">
-              <span class="vuln-badge badge-medium">MEDIUM</span>
+              <span class="vuln-badge badge-high">HIGH</span>
               <span class="vuln-name">Missing API Authentication</span>
             </li>
             <li class="vuln-item" data-vuln="rate">
@@ -436,7 +436,7 @@ app.get('/users/:id', async (req, res) => {
               <tr id="row-auth">
                 <td>SEC-03</td>
                 <td><strong>Missing Auth</strong><br><span class="table-sub">API2:2023 - Broken Authentication</span></td>
-                <td><span class="vuln-badge badge-medium">6.5 MED</span></td>
+                <td><span class="vuln-badge badge-high">7.5 HIGH</span></td>
                 <td>Low</td>
                 <td>High</td>
                 <td>Anonymous write operations enabled on database mutation routes.</td>
@@ -456,7 +456,7 @@ app.get('/users/:id', async (req, res) => {
               <tr id="row-error">
                 <td>SEC-05</td>
                 <td><strong>Verbose Error Leaks</strong><br><span class="table-sub">API8:2023 - Security Misconfiguration</span></td>
-                <td><span class="vuln-badge badge-medium">5.0 MED</span></td>
+                <td><span class="vuln-badge badge-medium">5.3 MED</span></td>
                 <td>Low</td>
                 <td>Medium</td>
                 <td>Low-level database schema stack traces returned on malformed input.</td>
@@ -466,7 +466,7 @@ app.get('/users/:id', async (req, res) => {
               <tr id="row-asset">
                 <td>SEC-06</td>
                 <td><strong>Improper Assets Management</strong><br><span class="table-sub">API9:2023 - Improper Assets Management</span></td>
-                <td><span class="vuln-badge badge-low">3.1 LOW</span></td>
+                <td><span class="vuln-badge badge-low">3.7 LOW</span></td>
                 <td>Low</td>
                 <td>Low</td>
                 <td>Outdated staging debugger and admin comments retained active.</td>
