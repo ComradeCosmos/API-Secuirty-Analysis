@@ -9,8 +9,11 @@
 
 const jwt = require('jsonwebtoken');
 
-// Fetch JWT secret from environment config (with safe fallback for demonstration)
-const JWT_SECRET = process.env.JWT_SECRET || 'super_secret_cyber_security_guard_token_2026';
+// No fallback: a secret in source code would let anyone who reads it forge tokens
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET environment variable is required.');
+}
 
 /**
  * Express Middleware: JWT Authentication Verifier

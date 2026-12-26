@@ -7,23 +7,6 @@
  * Part of Future Interns Cybersecurity Internship Task 3 (2026).
  */
 
-// Memory storage cache tracking client IP request history
-const requestCache = new Map();
-
-// Automatic garbage collector to prevent memory leaks (runs every 5 minutes)
-setInterval(() => {
-  const now = Date.now();
-  for (const [ip, history] of requestCache.entries()) {
-    // Filter out expired timestamps
-    const activeRequests = history.timestamps.filter(time => now - time < history.windowMs);
-    if (activeRequests.length === 0) {
-      requestCache.delete(ip);
-    } else {
-      requestCache.set(ip, { ...history, timestamps: activeRequests });
-    }
-  }
-}, 5 * 60 * 1000);
-
 /**
  * Express Middleware factory: Custom Rate Limiter
  * Configures rate constraints per IP.
@@ -35,6 +18,23 @@ setInterval(() => {
 const createRateLimiter = (options = {}) => {
   const windowMs = options.windowMs || 15 * 60 * 1000; // 15 mins default
   const max = options.max || 100; // 100 requests default
+
+  // Request history per client IP. Each limiter has its own, so their windows cannot mix
+  const requestCache = new Map();
+
+  // Automatic garbage collector to prevent memory leaks (runs every 5 minutes)
+  setInterval(() => {
+    const now = Date.now();
+    for (const [ip, history] of requestCache.entries()) {
+      // Filter out expired timestamps
+      const activeRequests = history.timestamps.filter(time => now - time < history.windowMs);
+      if (activeRequests.length === 0) {
+        requestCache.delete(ip);
+      } else {
+        requestCache.set(ip, { ...history, timestamps: activeRequests });
+      }
+    }
+  }, 5 * 60 * 1000).unref(); // Do not keep the process alive for cleanup
 
   return (req, res, next) => {
     // Resolve client IP (handle proxy layers correctly if applicable)
